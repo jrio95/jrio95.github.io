@@ -20,8 +20,7 @@ El logotipo es «jr» en negro sobre el azul, con el punto de la «j» en blanco
 En la barra va dibujado en línea dentro de cada página; si se cambia, hay que
 cambiarlo allí (en las tres páginas), en `logo.svg` y volver a sacar el PNG.
 
-Las portadas y fichas funcionan sin JavaScript. Los mapas interactivos de Archify
-se abren en HTML independientes con el visor incluido. Las tipografías de la
+La página funciona sin JavaScript. Las tipografías de la
 portada se descargan de Google Fonts.
 
 Aparte está `.claude/`, que no es la página: es la skill de
@@ -57,113 +56,41 @@ de la ficha.
 **Los textos** están en `index.html`, tal cual. Ya no queda ningún hueco entre
 corchetes por rellenar.
 
-**Una entrada nueva** en la lista de proyectos se copia de la que ya hay, y
-con ella su ficha. El `href` de `.entrada__abrir` tiene que coincidir con el
-`id` de la `<section class="detalle">`: ahí se rompe todo si se rompe algo. El
-estado se marca con `marca-estado` (punto azul, en producción) o
-`marca-estado marca-estado--obra` (punto hueco, en desarrollo). La primera
-tarjeta lleva además `entrada--destacada` y ocupa la fila entera; si algún día
-hay una cuarta, la retícula la coloca sola.
+## Los proyectos
 
-No hay filtros. Los hubo, con cuatro botones para tres entradas del mismo
-tipo, y no filtraban nada: eran un control decorativo que además obligaba a
-desplazar la fila en el móvil. Si algún día hay notas y pruebas de verdad,
-están en el historial de git.
-
-Cada tarjeta tiene **dos destinos y hay que distinguirlos a la primera**:
-
-- La tarjeta entera abre la **ficha** del proyecto (`#detalle-divr`,
-  `#detalle-bme`, `#detalle-chess`), y lo dice con el enlace azul de abajo.
-- El botón de la esquina se va a la **aplicación en vivo**, que es a donde
-  apuntaba antes la tarjeta entera. La dirección sigue escrita en
-  monoespaciada debajo del título, así que se ve a dónde lleva antes de
-  pincharlo.
-
-Ninguna apunta al repositorio. Los tres repos son privados y un enlace a un
-repo privado es un 404 para cualquiera que no sea su dueño, que es la mitad de
-quien visita una página personal.
-
-| Proyecto | Enlace |
-|---|---|
-| Chess Coach | `chess-coach-production-5b27.up.railway.app` |
-| bme-fundamentals | `api-production-2a50.up.railway.app` (la landing del servicio) |
-| Divr | `divr.es` |
-
-Si algún repositorio se hace público, ahí se puede volver a enlazar al código.
-
-## Las fichas de proyecto
-
-Como el código no se puede enseñar, lo cuenta la página: para qué es el
-proyecto, con qué está hecho, por dónde pasa un dato y qué decisiones
-cambiaron algo. Una ficha por proyecto, al final de `index.html` y de
-`en/index.html`.
-
-**De dónde sale lo que cuentan.** No está inventado ni estirado de la tarjeta:
-sale del repositorio de cada proyecto, de su README y de sus documentos de
-reglas de negocio. Las decisiones que aparecen son las que allí están escritas
-como decisiones, con su motivo. Cuando uno de los tres cambie de forma, esto es
-lo que hay que volver a leer.
-
-**Se abren y se cierran sin JavaScript.** Cada ficha es un `<section>` fijo y
-oculto con `visibility: hidden`, y la regla `.detalle:target` lo enciende
-cuando la dirección lleva su ancla. Cerrar es volver a `#proyectos`, y hay tres
-formas: el aspa, el telón de fondo y el botón del final. El `visibility` no es
-un capricho frente a `opacity`: es lo que además saca el panel cerrado del
-orden de tabulación y de los lectores de pantalla.
-
-**Van fuera de `<main>`, y eso no es cosmético.** `main` lleva `z-index`, así
-que abre un contexto de apilamiento: dentro de él, una ficha con `z-index: 80`
-sigue quedando por debajo de la barra pegajosa, que está fuera y tiene 50. Al
-sacarlas, el panel tapa la barra como debe.
-
-**Nunca se pierde la aplicación en vivo.** Es la mitad del asunto. El botón
-está en la barra de arriba de la ficha, que se queda pegada mientras se
-desplaza el panel, y otra vez en el bloque de cierre. Se puede leer la ficha
-entera sin que el enlace a la web se vaya de la pantalla.
-
-## Los diagramas
-
-Van **con cajas y no con una imagen**. Es la única decisión discutible del
-apartado, así que aquí queda el porqué.
-
-Lo natural sería Mermaid, que es la herramienta estándar para esto y la que se
-usa en el propio GitHub. Se descartó por dos razones: son unos cuantos cientos
-de kilobytes de JavaScript en una página que no tiene ni una línea, y su
-resultado son cajas de biblioteca que no se parecen al resto del sitio. Y sobre
-todo, un diagrama de ancho fijo obliga a elegir entre leerlo en el escritorio o
-leerlo en el móvil: al encogerlo, la letra se va a seis píxeles.
-
-Con cajas de CSS cada fila se recoloca sola, el texto se lee siempre a su
-tamaño real y los colores son los tokens de la página, así que el diagrama
-cambia de tema con ella. La estructura es esta:
+Van contados como un **hilo**: un paso de texto que dice por qué hacía falta
+algo, y debajo el proyecto que salió de ahí. Termina con un «More to come…
+maybe.» Sin etiquetas de estado, sin lista de tecnologías y sin diagramas:
+lo que se cuenta es para qué sirve cada cosa, no con qué está hecha.
 
 ```html
-<div class="diagrama">
-  <div class="d-fila">
-    <div class="d-nodo">
-      <span class="dato">Origen</span>          <!-- el papel que hace -->
-      <strong>La CNMV</strong>                   <!-- qué es -->
-      <span class="d-nodo__nota">...</span>      <!-- qué pasa aquí -->
-      <span class="d-nodo__tec">Go</span>        <!-- con qué, opcional -->
-    </div>
-  </div>
-  <div class="d-paso" aria-hidden="true"><i></i></div>   <!-- el hilo -->
+<div class="hilo entra">
+  <p class="hilo__paso">Por qué hacía falta</p>
+  <a class="hilo__proyecto" href="https://..." target="_blank" rel="noopener">
+    <span class="hilo__nombre">Nombre</span>
+    <span class="hilo__texto">Qué hace, en una frase</span>
+    <span class="hilo__ir">dominio.com <svg>...</svg></span>
+  </a>
+  <p class="hilo__paso hilo__paso--fin">More to come&hellip; maybe.</p>
 </div>
 ```
 
-Una `d-fila` con dos o tres nodos son pasos que ocurren a la vez; con tres se
-le pone además `d-fila--tres`, que baja el ancho mínimo para que quepan en una
-línea en vez de partirse y parecer dos momentos distintos. El `d-paso` es el
-hilo entre filas: lo único que se mueve en todo el diagrama, para que se vea
-hacia dónde va el dato. Hay tres variantes de nodo: `--fuerte` para el paso
-donde de verdad pasa algo, `--final` para la salida y `--futuro`, en trazo
-discontinuo, para lo que todavía no está hecho. El RAG sobre literatura de
-ajedrez de Chess Coach está dibujado así a propósito: aparece porque su propio
-repositorio lo da como el siguiente paso, no porque ya funcione. Una caja en
-trazo continuo es código que existe hoy.
+Un proyecto nuevo es un `hilo__paso` y un `hilo__proyecto` más, antes del
+último paso, en `index.html` y en `en/index.html`. El tono es llano: qué
+necesitaba y qué hice, sin venderlo.
 
-Al abrir la ficha el diagrama se monta por pasos, en el mismo orden en el que
-se lee. Con `prefers-reduced-motion` no se monta ni fluye nada.
+Cada tarjeta entera lleva a la **aplicación en vivo**. Ninguna apunta al
+repositorio: los repos son privados y un enlace a un repo privado es un 404
+para cualquiera que no sea su dueño.
+
+| Proyecto | Enlace |
+|---|---|
+| Divr | `divr.es` |
+| bme-fundamentals | `api-production-2a50.up.railway.app` (la landing del servicio) |
+
+Chess Coach se quitó en diciembre de 2026: estaba abandonado. Las fichas de
+proyecto y los diagramas de Archify se quitaron a la vez; siguen en el
+historial de git.
 
 ## El diseño
 
@@ -217,8 +144,7 @@ protagonista de la página, que no es lo que hace.
 
 La página existe en español en `/` y en inglés en `/en/`. **Son dos ficheros
 HTML completos, no una plantilla con traducciones.** Es el precio de no tener
-compilación: un cambio de texto hay que hacerlo en los dos sitios, y las fichas
-de proyecto son lo que más pesa de esa cuenta: están enteras en los dos.
+compilación: un cambio de texto hay que hacerlo en los dos sitios.
 
 Se eligió así a propósito. La alternativa era detectar el idioma y cambiar los
 textos en el navegador, y eso son dependencias, JavaScript y una página que
@@ -296,39 +222,3 @@ son minutos.
 GitHub Pages sigue activo y sirve la misma rama en `jrio95.github.io`. No
 estorba: no hay fichero `CNAME` en el repositorio, que es lo que haría que
 Pages reclamase el dominio para sí.
-
-## Diagramas de proyectos
-
-Cada tarjeta incluye una miniatura SVG y un enlace al mapa interactivo.
-Los HTML y SVG están en `assets/diagrams/`, que el Dockerfile ya copia.
-Las especificaciones editables están en `diagram-sources/`.
-
-Generados con [Archify](https://github.com/tt-a1i/archify), revisión
-`d5a1333d7447c866a765adac7d4d062f2f02e4d2`. Se conserva su licencia MIT en
-`assets/diagrams/ARCHIFY-LICENSE.txt` y sus avisos de terceros.
-
-Son mapas de alto nivel. Se trazaron los clientes, puntos de entrada y módulos
-de análisis o persistencia de estos snapshots:
-
-| Proyecto | Revisión |
-|---|---|
-| Chess Coach | `88b902eed5bff4ca2233119468b3ea200a15cf8e` |
-| bme-fundamentals | `f40c68dc2dfaa0160726a432c1b5fb79779c0fca` |
-| Divr | `e51133da8f0d40da41177b2afa4d9e79868bb9fa` |
-
-El mapa de bme-fundamentals cubre las cuentas CNMV, no todos sus procesos de dividendos.
-Los mapas no incluyen código privado ni enlaces que darían un 404 a los visitantes.
-El contenido está en español; los controles del visor usan su interfaz inglesa.
-
-Validación: esquema y geometría del renderer de Archify aprobados. En el
-entorno Windows restringido se usó un adaptador de publicación local:
-`finalize` no pudo verificar la identidad de los directorios superiores.
-No se afirma haber pasado los controles de procedencia o navegador de
-`finalize`. Se comprobó por separado el renderizado real en Chrome a 1440 y
-390 px, las miniaturas, la ausencia de desbordamiento y la selección de nodos.
-Se inspeccionaron las capturas de escritorio y móvil.
-
-
-La integración conserva el diseño actual de `main`, las fichas, los dos idiomas
-y las correcciones de desbordamiento en móvil. Las vistas previas se enlazan
-desde ambas portadas; el contenido de los mapas sigue en español.
