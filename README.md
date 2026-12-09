@@ -4,14 +4,17 @@ Página personal de José. Se sirve con GitHub Pages desde este repositorio.
 
 ## Cómo está hecha
 
-HTML y CSS. **Sin compilar, sin dependencias y sin gestor de paquetes**: se abre `index.html` en el navegador y ya se ve. Para
+HTML, CSS y un poco de JavaScript. **Sin compilar, sin dependencias y sin gestor de paquetes**: se abre `index.html` en el navegador y ya se ve. Para
 trabajar en ella basta con editar el fichero y recargar.
 
 ```
 index.html        La página entera, en español
 en/index.html     La misma página, en inglés
 404.html          Página de error
-assets/style.css  Todo el diseño, tema claro y oscuro incluidos
+assets/style.css  El diseño de la página 404
+assets/obra/      La portada que se construye al bajar: obra.css, obra.js (los ladrillos),
+                  scroll.js (capítulos y la línea de Salamanca), shapes.js (las figuras)
+                  y sky.js (el perfil de Salamanca)
 assets/logo.svg   El logotipo, que hace también de favicon
 assets/logo-180.png  El mismo, para la pantalla de inicio del iPhone
 ```
@@ -20,7 +23,7 @@ El logotipo es «jr» en negro sobre el azul, con el punto de la «j» en blanco
 En la barra va dibujado en línea dentro de cada página; si se cambia, hay que
 cambiarlo allí (en las tres páginas), en `logo.svg` y volver a sacar el PNG.
 
-La página funciona sin JavaScript. Las tipografías de la
+Los textos están en el HTML, así que se leen sin JavaScript; los ladrillos y la línea de Salamanca sí lo necesitan. Las tipografías de la
 portada se descargan de Google Fonts.
 
 Aparte está `.claude/`, que no es la página: es la skill de

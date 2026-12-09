@@ -1,0 +1,27 @@
+:root{--bg:#0d0f0e;--fg:#eef0ec;--dim:#7f8781;--acc:#5fe39a;--stone:#d9a55b;--line:#1f2421}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 Inter,sans-serif;overflow-x:clip}
+.m{font:12px "JetBrains Mono",monospace;color:var(--dim)}
+.stage{position:fixed;inset:0;z-index:0}
+.stage canvas,.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+#strip{position:fixed;left:0;right:0;bottom:0;height:22vh;width:100%;z-index:1;pointer-events:none}
+#strip .sl{fill:none;stroke:var(--acc);stroke-width:1.6;vector-effect:non-scaling-stroke}
+#strip .sa{fill:var(--acc);opacity:.05}
+.hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:22px max(4vw,18px);z-index:5;pointer-events:none}
+main{position:relative;z-index:3}
+.card{min-height:120vh;display:flex;align-items:center;padding:0 max(6vw,20px)}
+.card .in{max-width:440px;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.card.on .in{opacity:1;transform:none}
+.tag{font:12px "JetBrains Mono";color:var(--acc)}
+h1{font:500 clamp(50px,7vw,96px)/.95 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:10px 0 16px}
+h2{font:500 clamp(36px,4.6vw,64px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;margin:10px 0 14px}
+.card p{color:#b9c0ba;font-size:18px}
+.lk{display:inline-block;margin-top:16px;color:var(--acc);font:14px "JetBrains Mono";text-decoration:none;border-bottom:1px solid #2f5a40}
+.ct a{display:block;font:500 32px/1.35 "Space Grotesk";color:var(--fg);text-decoration:none}.ct a:hover{color:var(--acc)}
+@media(max-width:760px){.card{align-items:flex-end;padding-bottom:26vh}.card .in{background:#0d0f0ecc;backdrop-filter:blur(6px);padding:16px;border-radius:14px}#strip{height:14vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.hud a{pointer-events:auto;color:var(--dim);text-decoration:none}.hud a:hover{color:var(--fg)}
+.hud .marca{color:var(--fg)}.hud .idi span{color:var(--fg)}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:12px;top:12px;z-index:9;background:var(--fg);color:var(--bg);padding:8px 12px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.no-js .card .in{opacity:1;transform:none}
