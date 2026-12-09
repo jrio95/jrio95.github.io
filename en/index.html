@@ -1,182 +1,48 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jose Martín · jrio.dev</title>
-<meta name="description" content="Jose Martín Río, software engineer in Salamanca, Spain. Backend and data, with side projects about the stock market and artificial intelligence.">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#090a0e" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f6f7fa" media="(prefers-color-scheme: light)">
+<meta name="description" content="Jose Martín Río, software engineer in Salamanca, Spain. I build things: Divr, a stock market data API and whatever comes next.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f0e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jose Martín Río">
-<meta property="og:description" content="Jose Martín Río, software engineer in Salamanca, Spain. Backend and data, with side projects about the stock market and artificial intelligence.">
+<meta property="og:description" content="Jose Martín Río, software engineer in Salamanca, Spain. I build things: Divr, a stock market data API and whatever comes next.">
 <meta property="og:url" content="https://jrio.dev/en/">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo-180.png">
 <link rel="canonical" href="https://jrio.dev/en/">
 <link rel="alternate" hreflang="es" href="https://jrio.dev/">
 <link rel="alternate" hreflang="en" href="https://jrio.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://jrio.dev/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400&family=JetBrains+Mono:wght@400;700&family=Newsreader:opsz,wght@6..72,600&display=swap">
+<link rel="stylesheet" href="../assets/obra/obra.css">
+<script>document.documentElement.classList.remove('no-js')</script>
 </head>
 <body>
-
 <a class="saltar" href="#contenido">Skip to content</a>
-<div class="luces" aria-hidden="true">
-  <div class="halo"></div>
-  <div class="halo halo--2"></div>
-</div>
-
-<header class="barra">
-  <div class="ancho barra__fila">
-    <a class="marca" href="/en/"><svg class="marca__ficha" width="27" height="27" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#5b8cff"/><g fill="none" stroke="#07080c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 27V42a10 10 0 0 1-10 10h-2"/><path d="M38 46V27m0 10q0-10 13-10"/></g><circle cx="23" cy="14.5" r="5.5" fill="#fff"/></svg>jrio<span>.dev</span></a>
-    <nav class="menu" aria-label="Sections">
-      <a href="#proyectos">Projects</a>
-      <a class="menu--oculto" href="#sobre">About</a>
-      <a class="menu--movil" href="#contacto">Contact</a>
-      <a class="menu--fuera" href="https://github.com/jrio95" rel="me">GitHub ↗</a>
-      <span class="idiomas">
-        <a href="/es/" hreflang="es" lang="es">ES</a>
-        <span class="idiomas__on" aria-current="true">EN</span>
-      </span>
-    </nav>
-  </div>
-</header>
-
+<div class="stage" aria-hidden="true"><canvas id="cv"></canvas></div>
+<svg id="strip" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"></svg>
+<header class="hud m"><a class="marca" href="/en/"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="vertical-align:-4px;margin-right:8px"><rect width="64" height="64" rx="16" fill="#5b8cff"/><g fill="none" stroke="#07080c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 27V42a10 10 0 0 1-10 10h-2"/><path d="M38 46V27m0 10q0-10 13-10"/></g><circle cx="23" cy="14.5" r="5.5" fill="#fff"/></svg>jrio.dev</a><span><span id="bc" aria-hidden="true"></span> · <span id="pg" aria-hidden="true"></span> · <span class="idi"><a href="/es/" hreflang="es" lang="es">ES</a> · <span>EN</span></span></span></header>
 <main id="contenido">
-
-  <section class="portada">
-    <div class="ancho portada__reja">
-      <div class="portada__texto">
-        <h1 class="titular aparece">I am Jose, from Salamanca, Spain.</h1>
-
-        <p class="entradilla aparece">This is where I leave my small personal projects.</p>
-
-        <div class="acciones aparece">
-          <a class="boton boton--lleno" href="#proyectos">
-            Projects
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m6 13 6 6 6-6"></path></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="ficha relieve aparece">
-        <div class="ficha__barra">
-          <span class="ficha__ruta">~/jose.json</span>
-        </div>
-        <dl class="ficha__cuerpo">
-          <div class="ficha__fila">
-            <dt class="ficha__clave">name</dt>
-            <dd class="ficha__valor">Jose Martín Río</dd>
-          </div>
-          <div class="ficha__fila">
-            <dt class="ficha__clave">email</dt>
-            <dd class="ficha__valor"><a href="mailto:josmartin95@gmail.com">josmartin95@gmail.com</a></dd>
-          </div>
-          <div class="ficha__fila">
-            <dt class="ficha__clave">github</dt>
-            <dd class="ficha__valor"><a href="https://github.com/jrio95" rel="me">github.com/jrio95</a></dd>
-          </div>
-          <div class="ficha__fila">
-            <dt class="ficha__clave">linkedin</dt>
-            <dd class="ficha__valor"><a href="https://www.linkedin.com/in/josemartinrio" rel="me">in/josemartinrio</a></dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion" id="proyectos">
-    <div class="ancho">
-      <div class="seccion__cabeza entra">
-        <h2>Projects</h2>
-      </div>
-
-      <div class="hilo entra">
-        <p class="hilo__paso">I invest in the stock market and wanted to automate tracking my portfolio.</p>
-        <a class="hilo__proyecto" href="https://divr.es" target="_blank" rel="noopener">
-          <span class="hilo__nombre">Divr</span>
-          <span class="hilo__texto">An app to keep track of my shares and dividends, on the web and on my phone.</span>
-          <span class="hilo__ir">divr.es <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
-        </a>
-        <p class="hilo__paso">For that I needed company data, and what I found wasn&#x27;t reliable.</p>
-        <a class="hilo__proyecto" href="https://api.divr.es/en" target="_blank" rel="noopener">
-          <span class="hilo__nombre">bme-fundamentals</span>
-          <span class="hilo__texto">Collects financial statements, dividend dates and more for companies in Spain, Europe, London, the US and Hong Kong.</span>
-          <span class="hilo__ir">api.divr.es <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
-        </a>
-        <p class="hilo__paso hilo__paso--fin">More to come&hellip; maybe.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion" id="sobre">
-    <div class="ancho">
-      <div class="seccion__cabeza entra">
-        <h2>About me</h2>
-      </div>
-      <div class="sobre">
-        <div class="prosa relieve entra">
-          <p>I&#x27;m interested in AI, and above all in using it to automate processes: letting the repetitive stuff run on its own so I have time for everything else.</p>
-          <p>Almost everything I build starts the same way: something I was doing by hand that I thought could run by itself.</p>
-          <p>I learn by trying things, and what you see here came out of that.</p>
-        </div>
-        <aside class="herramientas relieve entra">
-          <div class="herramientas__grupo">
-            <p class="dato">Backend</p>
-            <div class="herramientas__lista"><span>Go</span><span>Node</span><span>Postgres</span><span>REST</span></div>
-          </div>
-          <div class="herramientas__grupo">
-            <p class="dato">Frontend</p>
-            <div class="herramientas__lista"><span>TypeScript</span><span>React</span><span>Expo</span><span>HTML/CSS</span></div>
-          </div>
-          <div class="herramientas__grupo">
-            <p class="dato">Infra and data</p>
-            <div class="herramientas__lista"><span>Docker</span><span>Railway</span><span>XBRL</span><span>SQL</span></div>
-          </div>
-          <div class="herramientas__grupo">
-            <p class="dato">Exploring</p>
-            <div class="herramientas__lista"><span>LLM</span><span>RAG</span><span>Embeddings</span></div>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion" id="contacto">
-    <div class="ancho">
-      <div class="seccion__cabeza entra">
-        <h2>Contact</h2>
-      </div>
-      <div class="contacto relieve entra">
-        <p class="contacto__texto">If you want to get in touch, you can do it at:</p>
-        <div class="acciones">
-          <a class="boton boton--lleno" href="mailto:josmartin95@gmail.com">josmartin95@gmail.com</a>
-          <a class="boton" href="https://www.linkedin.com/in/josemartinrio" rel="me">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<section class="card on" data-k="inicio" data-shape="name"><div class="in"><span class="tag">jrio.dev</span><h1>I build things.</h1><p>I&#x27;m Jose Martín Río, a software engineer. Scroll slowly: each part of my story gets built in front of you.</p></div></section>
+<section class="card" data-k="salamanca" data-shape="sky"><div class="in"><span class="tag">Salamanca</span><h2>From Salamanca.</h2><p>Where I live, work and make my things.</p></div></section>
+<section class="card" data-k="trabajo" data-shape="code"><div class="in"><span class="tag">Software engineer</span><h2>I work as a software engineer.</h2><p>And outside work I keep building: side projects, one after another.</p></div></section>
+<section class="card" data-k="divr" data-shape="phone"><div class="in"><span class="tag">April 2026</span><h2>Divr</h2><p>My investment portfolio in an app: stocks, transactions, dividends and options, with Spanish taxes worked out. On the web and on your phone.</p><a class="lk" href="https://divr.es">divr.es ↗</a></div></section>
+<section class="card" data-k="bme" data-shape="globe"><div class="in"><span class="tag">August 2026</span><h2>Stock market data API</h2><p>I search the web and collect fundamentals and dividend data for companies in Spain, Europe, London, the US and Hong Kong. It all ends up in an API that my other apps use.</p><a class="lk" href="https://api.divr.es/en">api.divr.es ↗</a></div></section>
+<section class="card" data-k="next" data-shape="dots"><div class="in"><span class="tag">Next</span><h2>More to come… maybe.</h2><p>When there is something new, it will get built here.</p></div></section>
+<section class="card" data-k="crossfit" data-shape="barbell"><div class="in"><span class="tag">Outside work</span><h2>CrossFit.</h2><p>And sport in general.</p></div></section>
+<section class="card" data-k="bolsa" data-shape="candles"><div class="in"><span class="tag">Outside work</span><h2>Investing.</h2><p>I follow my portfolio and dividends. That is where Divr came from.</p></div></section>
+<section class="card" data-k="viajar" data-shape="plane"><div class="in"><span class="tag">Outside work</span><h2>Travelling.</h2><p>Seeing new places when I can.</p></div></section>
+<section class="card" data-k="juegos" data-shape="pad"><div class="in"><span class="tag">Outside work</span><h2>Video games.</h2><p>To switch off.</p></div></section>
+<section class="card" data-k="ct" data-shape="mail" id="contacto"><div class="in"><span class="tag">Contact</span><h2>Say hi.</h2><div class="ct"><a href="mailto:josmartin95@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/josemartinrio" rel="me">LinkedIn ↗</a><a href="https://github.com/jrio95" rel="me">GitHub ↗</a></div><p class="m" style="margin-top:28px">Jose Martín Río · Salamanca · 2026</p></div></section>
 </main>
-
-<div class="ancho horizonte" aria-hidden="true">
-  <svg viewBox="0 0 1200 475" focusable="false">
-    <path d="M0.0,463.9 L9.4,463.9 L14.1,447.5 L84.5,421.7 L110.4,435.7 L115.1,435.7 L143.2,449.8 L145.6,463.9 L147.9,466.3 L157.3,466.3 L159.7,463.9 L162.0,431.0 L164.4,428.7 L166.7,405.2 L171.4,398.2 L176.1,360.6 L180.8,355.9 L187.9,355.9 L192.6,358.3 L194.9,384.1 L197.3,384.1 L199.6,400.5 L204.3,407.6 L206.7,431.0 L209.0,431.0 L211.4,466.3 L213.7,466.3 L216.0,435.7 L232.5,421.7 L234.8,384.1 L241.9,377.0 L246.6,346.5 L251.3,344.2 L253.6,358.3 L256.0,358.3 L258.3,377.0 L260.7,379.4 L265.4,247.9 L270.1,247.9 L272.4,179.8 L274.8,172.7 L277.1,125.8 L281.8,121.1 L286.5,121.1 L291.2,132.8 L305.3,116.4 L310.0,97.6 L312.3,74.1 L314.7,10.7 L319.4,6.0 L328.8,6.0 L331.1,8.3 L333.5,71.8 L335.8,74.1 L338.2,102.3 L342.9,118.7 L354.6,132.8 L359.3,121.1 L364.0,121.1 L366.3,123.4 L368.7,168.0 L371.0,168.0 L373.4,177.4 L375.7,245.5 L380.4,247.9 L385.1,337.1 L387.5,337.1 L389.8,323.0 L685.7,323.0 L690.4,301.9 L697.5,294.8 L704.5,292.5 L706.8,250.2 L713.9,250.2 L716.2,233.8 L720.9,224.4 L739.7,205.6 L746.8,203.3 L749.1,139.9 L756.2,135.2 L760.9,135.2 L765.6,139.9 L770.3,205.6 L777.3,208.0 L798.4,226.7 L803.1,252.6 L807.8,252.6 L810.2,294.8 L817.2,297.2 L824.3,304.2 L831.3,327.7 L833.7,325.4 L885.3,325.4 L899.4,332.4 L918.2,337.1 L920.5,325.4 L929.9,325.4 L932.3,355.9 L984.0,381.7 L993.3,384.1 L998.0,388.8 L1000.4,400.5 L1023.9,386.4 L1047.4,402.9 L1054.4,405.2 L1056.8,407.6 L1059.1,452.2 L1082.6,452.2 L1084.9,466.3 L1146.0,466.3 L1148.3,463.9 L1150.7,466.3 L1155.4,466.3 L1157.7,463.9 L1200.0,463.9"></path>
-  </svg>
-</div>
-
-<footer class="pie">
-  <div class="ancho pie__fila">
-    <p class="pie__firma">Jose Martín Río · Salamanca · 2026</p>
-  </div>
-</footer>
-
+<script src="../assets/obra/sky.js"></script><script src="../assets/obra/shapes.js"></script><script src="../assets/obra/scroll.js"></script><script src="../assets/obra/obra.js"></script>
 </body>
 </html>
