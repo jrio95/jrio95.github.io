@@ -1,11 +1,13 @@
 // Shapes in a 200x200 box. Parts: {d, fill?, sw?, c?} or {text,font,x,y,c?}. c = brick colour (default: chapter colour).
 window.SH=(function(){
-const city=SKY.exact().filter(p=>p[0]>=230&&p[0]<=770).map(p=>[(p[0]-230)*.37,100+(p[1]-20)*.37]);
-const skyD='M'+city.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' L200 182 L0 182 Z';
+const city=SKY.exact().filter(p=>p[0]>=230&&p[0]<=770).map(p=>[(p[0]-230)*.37,90+(p[1]-20)*.37]);
+const skyD='M'+city.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' L200 170 L0 170 Z';
 const R='#ff6b5e',Y='#ffc857',G='#5fe39a',B='#7fb2ff',P='#c79bff',W='#eef0ec',D='#3a403c';
 const S={
  name:[{text:'J. Río',font:'600 70px Newsreader, Georgia, serif',x:100,y:112},{d:'M20 140 h160',sw:6,c:'#d9a55b'}],
- sky:[{d:skyD,fill:true}],
+ // Salamanca: skyline, Puente Romano with the river below, and a botón charro hanging in the sky like a sun
+ sky:[{d:skyD,fill:true},{d:'M0 184 h200',sw:5},{d:'M-2 196 a10 10 0 0 1 20 0 M26 196 a10 10 0 0 1 20 0 M54 196 a10 10 0 0 1 20 0 M82 196 a10 10 0 0 1 20 0 M110 196 a10 10 0 0 1 20 0 M138 196 a10 10 0 0 1 20 0 M166 196 a10 10 0 0 1 20 0 M194 196 a10 10 0 0 1 20 0',sw:4},{d:'M0 198 h200',sw:3,c:'#7fb2ff'},
+   {d:'M152 44 a10 10 0 1 0 .01 0',fill:true,c:'#e6ebf0'},{d:'M152 27 a17 17 0 1 0 .01 0',sw:4,c:'#b9c3cc'},{d:'M183.0 51.2 a4 4 0 1 0 .01 0 M175.8 63.8 a4 4 0 1 0 .01 0 M163.2 71.0 a4 4 0 1 0 .01 0 M148.8 71.0 a4 4 0 1 0 .01 0 M136.2 63.8 a4 4 0 1 0 .01 0 M129.0 51.2 a4 4 0 1 0 .01 0 M129.0 36.8 a4 4 0 1 0 .01 0 M136.2 24.2 a4 4 0 1 0 .01 0 M148.8 17.0 a4 4 0 1 0 .01 0 M163.2 17.0 a4 4 0 1 0 .01 0 M175.8 24.2 a4 4 0 1 0 .01 0 M183.0 36.8 a4 4 0 1 0 .01 0',fill:true,c:'#e6ebf0'}],
  // editor window: title bar with traffic lights, indented coloured code lines, cursor
  code:[{d:'M14 26 h172 v148 h-172 Z',sw:5,c:D},{d:'M14 26 h172 v24 h-172 Z',fill:true,c:D},
    {d:'M30 38 a5 5 0 1 0 .01 0',fill:true,c:R},{d:'M46 38 a5 5 0 1 0 .01 0',fill:true,c:Y},{d:'M62 38 a5 5 0 1 0 .01 0',fill:true,c:G},
@@ -27,7 +29,7 @@ const S={
  mail:[{d:'M28 50 h144 v100 h-144 Z',sw:7},{d:'M30 54 L100 108 L170 54',sw:7}]
 };
 // grid resolution per shape (more bricks = more detail)
-const RES={name:56,sky:48,code:40,phone:36,globe:40,dots:24,barbell:34,plane:40,pad:40,candles:34,mail:32};
+const RES={name:56,sky:60,code:40,phone:36,globe:40,dots:24,barbell:34,plane:40,pad:40,candles:34,mail:32};
 const cache={};
 function raster(name,Rz=200){const k=name+Rz;if(cache[k])return cache[k];const c=document.createElement('canvas');c.width=c.height=Rz;const x=c.getContext('2d');x.scale(Rz/200,Rz/200);
   x.lineCap=x.lineJoin='round';
