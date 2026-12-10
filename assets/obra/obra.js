@@ -1,6 +1,6 @@
 // Builds each chapter brick by brick on a canvas as you scroll. Bricks the pointer hits break loose, fall and fly back into place.
 {
-const cv=document.getElementById('cv'),x=cv.getContext('2d'),bc=document.getElementById('bc');let W,H,D=devicePixelRatio,box,G=30;
+const cv=document.getElementById('cv'),x=cv.getContext('2d');let W,H,D=devicePixelRatio,box,G=30;
 const COL={inicio:'#eef0ec',salamanca:'#d9a55b',trabajo:'#9cc2ff',divr:'#5fe39a',bme:'#5fe39a',next:'#7f8781',crossfit:'#ff7a6b',bolsa:'#5fe39a',viajar:'#9cc2ff',juegos:'#c79bff',ct:'#eef0ec'};
 function size(){W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;const mob=innerWidth<760,s=Math.min(innerWidth*(mob?.8:.42),innerHeight*(mob?.42:.62));box={s,cx:mob?innerWidth/2:innerWidth*.7,cy:mob?innerHeight*.3:innerHeight*.46}}
 addEventListener('resize',size);size();
@@ -24,5 +24,5 @@ window.onChapter=i=>{const c=CH[i];col=COL[c.k];G=SH.RES[c.shape]||30;
       x.save();x.globalAlpha=b.c*.9;x.fillStyle=b.col;x.translate((b.x+cs/2)*D,(b.y+cs/2)*D);x.rotate(b.r);x.fillRect((1-cs/2)*D,(1-cs/2)*D,(cs-2)*D,(cs*.62)*D);x.fillRect((1-cs/2)*D,(cs*.12+1)*D,(cs-2)*D,(cs*.3)*D);x.restore();continue}
     b.vx+=(hx-b.x)*.08;b.vy+=(hy-b.y)*.08;b.vx*=.78;b.vy*=.78;b.x+=b.vx;b.y+=b.vy;
     x.globalAlpha=b.c;x.fillStyle=b.col;x.fillRect(b.x*D+1,b.y*D+1,(cs-2)*D,(cs*.62)*D);x.fillRect(b.x*D+1,(b.y+cs*.62+1)*D,(cs-2)*D,(cs*.3)*D);x.globalAlpha=1}
-  bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);bc.textContent=n+(document.documentElement.lang==='en'?' bricks':' ladrillos');m.px=m.x;m.py=m.y;requestAnimationFrame(f)})();
+  bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);m.px=m.x;m.py=m.y;requestAnimationFrame(f)})();
 }
