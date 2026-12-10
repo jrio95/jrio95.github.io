@@ -1,24 +1,28 @@
-// Builds each chapter brick by brick on a canvas as you scroll. Bricks scatter away from the pointer.
+// Builds each chapter brick by brick on a canvas as you scroll. Bricks the pointer hits break loose, fall and fly back into place.
 {
 const cv=document.getElementById('cv'),x=cv.getContext('2d'),bc=document.getElementById('bc');let W,H,D=devicePixelRatio,box,G=30;
 const COL={inicio:'#eef0ec',salamanca:'#d9a55b',trabajo:'#9cc2ff',divr:'#5fe39a',bme:'#5fe39a',next:'#7f8781',crossfit:'#ff7a6b',bolsa:'#5fe39a',viajar:'#9cc2ff',juegos:'#c79bff',ct:'#eef0ec'};
 function size(){W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;const mob=innerWidth<760,s=Math.min(innerWidth*(mob?.8:.42),innerHeight*(mob?.42:.62));box={s,cx:mob?innerWidth/2:innerWidth*.7,cy:mob?innerHeight*.3:innerHeight*.46}}
 addEventListener('resize',size);size();
-let cells=[],bricks=[],col='#eef0ec',m={x:-1e4,y:-1e4};
+let cells=[],bricks=[],col='#eef0ec',m={x:-1e4,y:-1e4,px:-1e4,py:-1e4};
 addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
 window.onChapter=i=>{const c=CH[i];col=COL[c.k];G=SH.RES[c.shape]||30;
   // old bricks fall
   bricks.forEach(b=>{b.fall=true;b.vy=-2-Math.random()*3;b.vx=(Math.random()-.5)*4});
   cells=SH.grid(c.shape,G).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
   bricks=bricks.filter(b=>b.y<innerHeight+40).concat(cells.map((q,j)=>({i:q[0],j:q[1],own:q[2],k:j/cells.length,x:0,y:-60-Math.random()*200,vx:0,vy:0,on:false,c:.75+Math.random()*.25,fall:false})))};
-(function f(){x.clearRect(0,0,W,H);const cs=box.s/G,lp=SC.lp,built=Math.min(1,.3+lp*2.6);let n=0;
+(function f(){x.clearRect(0,0,W,H);const cs=box.s/G,lp=SC.lp,built=Math.min(1,.3+lp*2.6),now=performance.now(),mv=Math.hypot(m.x-m.px,m.y-m.py);let n=0;
   for(const b of bricks){
     if(b.fall){b.vy+=.5;b.x+=b.vx;b.y+=b.vy;x.globalAlpha=.35;x.fillStyle=b.col||col;x.fillRect(b.x*D,b.y*D,(cs-2)*D,(cs*.62)*D);x.globalAlpha=1;continue}
     const hx=box.cx-box.s/2+b.i*cs,hy=box.cy-box.s/2+b.j*cs;
-    if(b.k>built){b.on=false;b.x=hx;b.y=hy-160;continue}
+    if(b.k>built){b.on=false;b.lo=0;b.r=0;b.x=hx;b.y=hy-160;continue}
     if(!b.on){b.on=true;b.x=hx;b.y=hy-160;b.vy=0}
-    n++;b.col=b.own||col;const dx=b.x-m.x,dy=b.y-m.y,dd=Math.hypot(dx,dy);if(dd<70){const k=(1-dd/70)*4;b.vx+=dx/dd*k;b.vy+=dy/dd*k}
+    n++;b.col=b.own||col;const dx=hx+cs/2-m.x,dy=hy+cs/2-m.y,dd=Math.hypot(dx,dy);
+    // break loose when the pointer sweeps through, fall for a moment, then get laid back in place
+    if(!b.lo&&dd<40&&mv>2){b.lo=now;const k=2+Math.random()*3;b.vx=dx/(dd||1)*k+(m.x-m.px)*.15;b.vy=-3-Math.random()*4;b.vr=(Math.random()-.5)*.4;b.r=0}
+    if(b.lo){const age=now-b.lo;if(age<1300){b.vy+=.45;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr}else{const e=1-Math.pow(1-Math.min(1,(age-1300)/700),3);b.x+=(hx-b.x)*e*.35;b.y+=(hy-b.y)*e*.35;b.r*=.8;if(age>2000&&Math.hypot(b.x-hx,b.y-hy)<.5){b.lo=0;b.r=0;b.x=hx;b.y=hy;b.vx=b.vy=0}}
+      x.save();x.globalAlpha=b.c*.9;x.fillStyle=b.col;x.translate((b.x+cs/2)*D,(b.y+cs/2)*D);x.rotate(b.r);x.fillRect((1-cs/2)*D,(1-cs/2)*D,(cs-2)*D,(cs*.62)*D);x.fillRect((1-cs/2)*D,(cs*.12+1)*D,(cs-2)*D,(cs*.3)*D);x.restore();continue}
     b.vx+=(hx-b.x)*.08;b.vy+=(hy-b.y)*.08;b.vx*=.78;b.vy*=.78;b.x+=b.vx;b.y+=b.vy;
     x.globalAlpha=b.c;x.fillStyle=b.col;x.fillRect(b.x*D+1,b.y*D+1,(cs-2)*D,(cs*.62)*D);x.fillRect(b.x*D+1,(b.y+cs*.62+1)*D,(cs-2)*D,(cs*.3)*D);x.globalAlpha=1}
-  bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);bc.textContent=n+(document.documentElement.lang==='en'?' bricks':' ladrillos');requestAnimationFrame(f)})();
+  bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);bc.textContent=n+(document.documentElement.lang==='en'?' bricks':' ladrillos');m.px=m.x;m.py=m.y;requestAnimationFrame(f)})();
 }
