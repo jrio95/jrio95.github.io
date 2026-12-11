@@ -5,7 +5,7 @@ const COL={inicio:'#eef0ec',salamanca:'#d9a55b',trabajo:'#9cc2ff',divr:'#5fe39a'
 function size(){W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;const mob=innerWidth<760,s=Math.min(innerWidth*(mob?.8:.42),innerHeight*(mob?.42:.62));box={s,cx:mob?innerWidth/2:innerWidth*.7,cy:mob?innerHeight*.3:innerHeight*.46}}
 addEventListener('resize',size);size();
 // Divr chapter: once the phone is built, the real app screenshot fades in on its screen (screen = x56..144, y32..180 in the 200 box)
-const shot=document.getElementById('shot');let curK='';
+const shot=document.getElementById('shot');let curK='',fullAt=0;
 let cells=[],bricks=[],col='#eef0ec',m={x:-1e4,y:-1e4,px:-1e4,py:-1e4};
 addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
 // a tap or click knocks out the bricks around it (on phones there is no hover)
@@ -15,7 +15,7 @@ window.onChapter=i=>{const c=CH[i];curK=c.k;col=COL[c.k];G=SH.RES[c.shape]||30;
   bricks=bricks.filter(b=>b.fall||b.on);bricks.forEach(b=>{if(b.fall)return;b.fall=true;b.vy=-2-Math.random()*3;b.vx=(Math.random()-.5)*4;b.vr=(Math.random()-.5)*.3;b.r=b.r||0;b.a=.8});
   cells=SH.grid(c.shape,G).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
   bricks=bricks.filter(b=>b.y<innerHeight+40).concat(cells.map((q,j)=>({i:q[0],j:q[1],own:q[2],k:j/cells.length,x:0,y:-60-Math.random()*200,vx:0,vy:0,on:false,c:.75+Math.random()*.25,fall:false})))};
-(function f(){x.clearRect(0,0,W,H);const cs=box.s/G,lp=SC.lp,built=Math.min(1,.15+lp*1.9),now=performance.now(),mv=Math.hypot(m.x-m.px,m.y-m.py);let n=0;
+(function f(){x.clearRect(0,0,W,H);const cs=box.s/G,lp=SC.lp,built=SC.i===0?1:Math.min(1,.3+lp*3.5),now=performance.now(),mv=Math.hypot(m.x-m.px,m.y-m.py);let n=0;
   for(const b of bricks){
     if(b.fall){b.vy+=.5;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr||0;x.save();x.globalAlpha=b.a||.35;x.fillStyle=b.col||col;x.translate((b.x+cs/2)*D,(b.y+cs/2)*D);x.rotate(b.r);x.fillRect((1-cs/2)*D,(1-cs/2)*D,(cs-2)*D,(cs*.62)*D);x.restore();continue}
     const hx=box.cx-box.s/2+b.i*cs,hy=box.cy-box.s/2+b.j*cs;
@@ -30,6 +30,6 @@ window.onChapter=i=>{const c=CH[i];curK=c.k;col=COL[c.k];G=SH.RES[c.shape]||30;
       x.save();x.globalAlpha=b.c*.9;x.fillStyle=b.col;x.translate((b.x+cs/2)*D,(b.y+cs/2)*D);x.rotate(b.r);x.fillRect((1-cs/2)*D,(1-cs/2)*D,(cs-2)*D,(cs*.62)*D);x.fillRect((1-cs/2)*D,(cs*.12+1)*D,(cs-2)*D,(cs*.3)*D);x.restore();continue}
     b.vx+=(hx-b.x)*.08;b.vy+=(hy-b.y)*.08;b.vx*=.78;b.vy*=.78;b.x+=b.vx;b.y+=b.vy;
     x.globalAlpha=b.c;x.fillStyle=b.col;x.fillRect(b.x*D+1,b.y*D+1,(cs-2)*D,(cs*.62)*D);x.fillRect(b.x*D+1,(b.y+cs*.62+1)*D,(cs-2)*D,(cs*.3)*D);x.globalAlpha=1}
-  bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);if(shot){const on=curK==='divr'&&lp>.55;shot.classList.toggle('on',on);const k=box.s/200,st=shot.style;st.left=(box.cx-box.s/2+56*k)+'px';st.top=(box.cy-box.s/2+32*k)+'px';st.width=88*k+'px';st.height=148*k+'px';st.borderRadius=8*k+'px'}
+  bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);if(shot){if(built<1)fullAt=0;else if(!fullAt)fullAt=now;const on=curK==='divr'&&fullAt&&now-fullAt>450;shot.classList.toggle('on',on);const k=box.s/200,st=shot.style;st.left=(box.cx-box.s/2+56*k)+'px';st.top=(box.cy-box.s/2+32*k)+'px';st.width=88*k+'px';st.height=148*k+'px';st.borderRadius=8*k+'px'}
   hit=null;m.px=m.x;m.py=m.y;requestAnimationFrame(f)})();
 }
