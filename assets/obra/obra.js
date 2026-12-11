@@ -10,10 +10,10 @@ addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
 let hit=null;addEventListener('pointerdown',e=>{hit={x:e.clientX,y:e.clientY}});
 window.onChapter=i=>{const c=CH[i];col=COL[c.k];G=SH.RES[c.shape]||30;
   // old bricks fall
-  bricks.forEach(b=>{b.fall=true;b.vy=-2-Math.random()*3;b.vx=(Math.random()-.5)*4;b.vr=(Math.random()-.5)*.3;b.r=b.r||0;b.a=.35});
+  bricks=bricks.filter(b=>b.fall||b.on);bricks.forEach(b=>{if(b.fall)return;b.fall=true;b.vy=-2-Math.random()*3;b.vx=(Math.random()-.5)*4;b.vr=(Math.random()-.5)*.3;b.r=b.r||0;b.a=.8});
   cells=SH.grid(c.shape,G).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
   bricks=bricks.filter(b=>b.y<innerHeight+40).concat(cells.map((q,j)=>({i:q[0],j:q[1],own:q[2],k:j/cells.length,x:0,y:-60-Math.random()*200,vx:0,vy:0,on:false,c:.75+Math.random()*.25,fall:false})))};
-(function f(){x.clearRect(0,0,W,H);const cs=box.s/G,lp=SC.lp,built=Math.min(1,.3+lp*2.6),now=performance.now(),mv=Math.hypot(m.x-m.px,m.y-m.py);let n=0;
+(function f(){x.clearRect(0,0,W,H);const cs=box.s/G,lp=SC.lp,built=Math.min(1,.15+lp*1.9),now=performance.now(),mv=Math.hypot(m.x-m.px,m.y-m.py);let n=0;
   for(const b of bricks){
     if(b.fall){b.vy+=.5;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr||0;x.save();x.globalAlpha=b.a||.35;x.fillStyle=b.col||col;x.translate((b.x+cs/2)*D,(b.y+cs/2)*D);x.rotate(b.r);x.fillRect((1-cs/2)*D,(1-cs/2)*D,(cs-2)*D,(cs*.62)*D);x.restore();continue}
     const hx=box.cx-box.s/2+b.i*cs,hy=box.cy-box.s/2+b.j*cs;
