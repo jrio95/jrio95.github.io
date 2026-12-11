@@ -1,11 +1,14 @@
 // Builds each chapter brick by brick on a canvas as you scroll. Bricks the pointer hits break loose, fall and fly back into place.
 {
 const cv=document.getElementById('cv'),x=cv.getContext('2d');let W,H,D=devicePixelRatio,box,G=30;
-const COL={inicio:'#eef0ec',salamanca:'#d9a55b',trabajo:'#9cc2ff',divr:'#5fe39a',bme:'#5fe39a',next:'#7f8781',crossfit:'#ff7a6b',bolsa:'#5fe39a',viajar:'#9cc2ff',juegos:'#c79bff',ct:'#eef0ec'};
+const COL={inicio:'#eef0ec',salamanca:'#d9a55b',trabajo:'#9cc2ff',proyectos:'#eef0ec',divr:'#5fe39a',bme:'#5fe39a',next:'#7f8781',crossfit:'#ff7a6b',bolsa:'#5fe39a',viajar:'#9cc2ff',juegos:'#c79bff',ct:'#eef0ec'};
 function size(){W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;const mob=innerWidth<760,s=Math.min(innerWidth*(mob?.8:.42),innerHeight*(mob?.42:.62));box={s,cx:mob?innerWidth/2:innerWidth*.7,cy:mob?innerHeight*.3:innerHeight*.46}}
 addEventListener('resize',size);size();
-// Divr chapter: once the phone is built, the real app screenshot fades in on its screen (screen = x56..144, y32..180 in the 200 box)
-const shot=document.getElementById('shot');let curK='',fullAt=0;
+// Divr chapter: once laptop + phone are built, the real screenshots fade in on their screens and scroll through the app as you scroll the page.
+// Screens in the 200 box: laptop x9..131 y45..123, phone x152..192 y81..181. The label names the part of the app on screen.
+const SCR=[[document.getElementById('scrW'),9,45,122,78,3],[document.getElementById('scrM'),152,81,40,100,4]],scrL=document.getElementById('scrL');
+const EN=document.documentElement.lang==='en',PARTS=EN?['▸ portfolio and dividends','▸ upcoming payouts','▸ dividend income by month','▸ who pays you · holdings']:['▸ cartera y dividendos','▸ próximos cobros','▸ ingresos por dividendos','▸ quién te paga · posiciones'];
+let curK='',fullAt=0;
 let cells=[],bricks=[],col='#eef0ec',m={x:-1e4,y:-1e4,px:-1e4,py:-1e4};
 addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
 // a tap or click knocks out the bricks around it (on phones there is no hover)
@@ -30,6 +33,9 @@ window.onChapter=i=>{const c=CH[i];curK=c.k;col=COL[c.k];G=SH.RES[c.shape]||30;
       x.save();x.globalAlpha=b.c*.9;x.fillStyle=b.col;x.translate((b.x+cs/2)*D,(b.y+cs/2)*D);x.rotate(b.r);x.fillRect((1-cs/2)*D,(1-cs/2)*D,(cs-2)*D,(cs*.62)*D);x.fillRect((1-cs/2)*D,(cs*.12+1)*D,(cs-2)*D,(cs*.3)*D);x.restore();continue}
     b.vx+=(hx-b.x)*.08;b.vy+=(hy-b.y)*.08;b.vx*=.78;b.vy*=.78;b.x+=b.vx;b.y+=b.vy;
     x.globalAlpha=b.c;x.fillStyle=b.col;x.fillRect(b.x*D+1,b.y*D+1,(cs-2)*D,(cs*.62)*D);x.fillRect(b.x*D+1,(b.y+cs*.62+1)*D,(cs-2)*D,(cs*.3)*D);x.globalAlpha=1}
-  bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);if(shot){if(built<1)fullAt=0;else if(!fullAt)fullAt=now;const on=curK==='divr'&&fullAt&&now-fullAt>450;shot.classList.toggle('on',on);const k=box.s/200,st=shot.style;st.left=(box.cx-box.s/2+56*k)+'px';st.top=(box.cy-box.s/2+32*k)+'px';st.width=88*k+'px';st.height=148*k+'px';st.borderRadius=8*k+'px'}
+  bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);{if(built<1)fullAt=0;else if(!fullAt)fullAt=now;const on=curK==='divr'&&fullAt&&now-fullAt>450,k=box.s/200,ox=box.cx-box.s/2,oy=box.cy-box.s/2,pr=Math.max(0,Math.min(1,(lp-.22)/.6));
+    for(const [el,sx,sy,sw,sh,rr] of SCR){if(!el)continue;el.classList.toggle('on',!!on);const st=el.style;st.left=(ox+sx*k)+'px';st.top=(oy+sy*k)+'px';st.width=sw*k+'px';st.height=sh*k+'px';st.borderRadius=rr*k+'px';
+      const im=el.firstChild;if(im&&im.naturalHeight){const h=im.naturalHeight*sw*k/im.naturalWidth;im.style.transform='translateY('+(-pr*Math.max(0,h-sh*k)).toFixed(1)+'px)'}}
+    if(scrL){scrL.classList.toggle('on',!!on);scrL.textContent=PARTS[Math.min(3,(pr*4)|0)];scrL.style.left=(ox+9*k)+'px';scrL.style.top=(oy+152*k)+'px'}}
   hit=null;m.px=m.x;m.py=m.y;requestAnimationFrame(f)})();
 }

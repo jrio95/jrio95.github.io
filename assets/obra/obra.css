@@ -4,7 +4,8 @@ body{background:var(--bg);color:var(--fg);font:17px/1.6 Inter,sans-serif;overflo
 .m{font:12px "JetBrains Mono",monospace;color:var(--dim)}
 .stage{position:fixed;inset:0;z-index:0}
 .stage canvas,.stage>svg{position:absolute;inset:0;width:100%;height:100%}
-#shot{position:absolute;opacity:0;object-fit:cover;object-position:top;transition:opacity .9s ease;pointer-events:none}#shot.on{opacity:1}
+.scr{position:absolute;overflow:hidden;opacity:0;transition:opacity .9s ease;pointer-events:none;background:#141414}.scr img{display:block;width:100%;will-change:transform}.scr.on{opacity:1}
+#scrL{position:absolute;opacity:0;transition:opacity .5s;color:var(--acc);white-space:nowrap}#scrL.on{opacity:1}
 #strip{position:fixed;left:0;right:0;bottom:0;height:110px;width:100%;z-index:1;pointer-events:none}
 #strip text{font:11px "JetBrains Mono",monospace;fill:var(--dim)}#strip text.cur{fill:var(--fg)}
 .hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:22px max(4vw,18px);z-index:5;pointer-events:none}
