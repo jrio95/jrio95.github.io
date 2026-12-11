@@ -16,12 +16,18 @@ let cells=[],bricks=[],col='#eef0ec',m={x:-1e4,y:-1e4,px:-1e4,py:-1e4};
 addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
 // a tap or click knocks out the bricks around it (on phones there is no hover)
 let hit=null;addEventListener('pointerdown',e=>{hit={x:e.clientX,y:e.clientY}});
-window.onChapter=i=>{const c=CH[i];curK=c.k;col=COL[c.k];G=SH.RES[c.shape]||30;
+// shapes that animate within their chapter: the pose follows the scroll and the same bricks fly to the new pose
+const POSES={lift:['lift0','lift1','lift2','lift3']};let curShape='',pose='';
+function retarget(name){const nc=SH.grid(name,G).sort((a,b)=>b[1]-a[1]||a[0]-b[0]),live=bricks.filter(b=>!b.fall);
+  live.forEach((b,idx)=>{if(idx<nc.length){b.i=nc[idx][0];b.j=nc[idx][1];b.own=nc[idx][2];b.k=0}else{b.fall=true;b.vy=-1-Math.random()*2;b.vx=(Math.random()-.5)*3;b.vr=(Math.random()-.5)*.3;b.r=0;b.a=.8}});
+  for(let idx=live.length;idx<nc.length;idx++){const q=nc[idx];bricks.push({i:q[0],j:q[1],own:q[2],k:0,x:0,y:-60,vx:0,vy:0,on:false,c:.75+Math.random()*.25,fall:false})}}
+window.onChapter=i=>{const c=CH[i];curK=c.k;col=COL[c.k];curShape=c.shape;const shp=POSES[c.shape]?(pose=POSES[c.shape][0]):c.shape;G=SH.RES[shp]||30;
   // old bricks fall
   bricks=bricks.filter(b=>b.fall||b.on);bricks.forEach(b=>{if(b.fall)return;b.fall=true;b.vy=-2-Math.random()*3;b.vx=(Math.random()-.5)*4;b.vr=(Math.random()-.5)*.3;b.r=b.r||0;b.a=.8});
-  cells=SH.grid(c.shape,G).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+  cells=SH.grid(shp,G).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
   bricks=bricks.filter(b=>b.y<innerHeight+40).concat(cells.map((q,j)=>({i:q[0],j:q[1],own:q[2],k:j/cells.length,x:0,y:-60-Math.random()*200,vx:0,vy:0,on:false,c:.75+Math.random()*.25,fall:false})))};
 (function f(){x.clearRect(0,0,W,H);const cs=box.s/G,lp=SC.lp,built=SC.i===0?1:Math.min(1,.3+lp*3.5),now=performance.now(),mv=Math.hypot(m.x-m.px,m.y-m.py);let n=0;
+  if(POSES[curShape]&&built>=1){const ps=POSES[curShape],nx=ps[Math.min(ps.length-1,Math.max(0,((lp-.25)/.55*ps.length)|0))];if(nx!==pose){pose=nx;retarget(nx)}}
   for(const b of bricks){
     if(b.fall){b.vy+=.5;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr||0;x.save();x.globalAlpha=b.a||.35;x.fillStyle=b.col||col;x.translate((b.x+cs/2)*D,(b.y+cs/2)*D);x.rotate(b.r);x.fillRect((1-cs/2)*D,(1-cs/2)*D,(cs-2)*D,(cs*.62)*D);x.restore();continue}
     const hx=box.cx-box.s/2+b.i*cs,hy=box.cy-box.s/2+b.j*cs;
