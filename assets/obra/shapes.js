@@ -21,6 +21,9 @@ const S={
    {d:'M156 70 h32 a8 8 0 0 1 8 8 v100 a8 8 0 0 1 -8 8 h-32 a8 8 0 0 1 -8 -8 v-100 a8 8 0 0 1 8 -8 Z',sw:5,c:W},{d:'M165 75 h14',sw:3,c:W}],
  // 'Proyectos' / 'Projects' written in bricks, with code braces around
  projects:[{text:document.documentElement.lang==='en'?'projects':'proyectos',font:'700 28px "JetBrains Mono", monospace',x:100,y:110},{d:'M20 66 q-10 0 -10 10 v8 q0 8 -7 8 q7 0 7 8 v8 q0 10 10 10 M180 66 q10 0 10 10 v8 q0 8 7 8 q-7 0 -7 8 v8 q0 10 -10 10',sw:5,c:G},{d:'M40 138 h120',sw:5,c:'#c79bff'}],
+ // API chapter: a terminal window; obra.js types a request and its JSON response inside it
+ terminal:[{d:'M8 24 h184 v152 h-184 Z',sw:5,c:'#b9c0ba'},{d:'M8 24 h184 v18 h-184 Z',fill:true,c:'#3a403c'},
+   {d:'M20 28 a5 5 0 1 0 .01 0',fill:true,c:R},{d:'M34 28 a5 5 0 1 0 .01 0',fill:true,c:Y},{d:'M48 28 a5 5 0 1 0 .01 0',fill:true,c:G}],
  phone:[{d:'M64 14 h72 a14 14 0 0 1 14 14 v144 a14 14 0 0 1 -14 14 h-72 a14 14 0 0 1 -14 -14 v-144 a14 14 0 0 1 14 -14 Z',sw:7,c:W},{d:'M88 26 h24',sw:5,c:W},
    {d:'M68 52 h30',sw:7,c:W},{d:'M68 68 h50',sw:5,c:'#7f8781'},{d:'M66 140 L82 120 L96 128 L112 98 L134 88',sw:7,c:G},{d:'M68 162 h18 M92 162 h18 M116 162 h16',sw:6,c:'#7f8781'}],
  globe:[{d:'M100 22 a78 78 0 1 0 0.01 0',sw:6,c:B},{d:'M100 22 c-46 30 -46 126 0 156 c46 -30 46 -126 0 -156',sw:5,c:B},{d:'M22 100 h156 M36 60 h128 M36 140 h128',sw:5,c:B},
@@ -34,7 +37,7 @@ const S={
  mail:[{d:'M28 50 h144 v100 h-144 Z',sw:7},{d:'M30 54 L100 108 L170 54',sw:7}]
 };
 // grid resolution per shape (more bricks = more detail)
-const RES={devices:56,projects:76,name:56,sky:84,code:40,phone:36,globe:40,dots:24,barbell:34,plane:40,pad:40,candles:34,mail:32};
+const RES={terminal:52,devices:56,projects:76,name:56,sky:84,code:40,phone:36,globe:40,dots:24,barbell:34,plane:40,pad:40,candles:34,mail:32};
 const cache={};
 function raster(name,Rz=200){const k=name+Rz;if(cache[k])return cache[k];const c=document.createElement('canvas');c.width=c.height=Rz;const x=c.getContext('2d');x.scale(Rz/200,Rz/200);
   x.lineCap=x.lineJoin='round';
