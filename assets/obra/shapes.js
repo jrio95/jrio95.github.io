@@ -24,6 +24,11 @@ const S={
  // API chapter: a terminal window; obra.js types a request and its JSON response inside it
  terminal:[{d:'M8 24 h184 v152 h-184 Z',sw:5,c:'#b9c0ba'},{d:'M8 24 h184 v18 h-184 Z',fill:true,c:'#3a403c'},
    {d:'M20 28 a5 5 0 1 0 .01 0',fill:true,c:R},{d:'M34 28 a5 5 0 1 0 .01 0',fill:true,c:Y},{d:'M48 28 a5 5 0 1 0 .01 0',fill:true,c:G}],
+ // CrossFit: a lifter in four poses; obra.js morphs the bricks from one to the next as you scroll (floor > hips > shoulders > overhead)
+ lift0:[{d:'M100 92 a9 9 0 1 0 .01 0',fill:true,c:W},{d:'M100 112 L110 140 L84 152 L92 186 M110 140 L128 152 L118 186',sw:9,c:W},{d:'M102 116 L82 168 M102 116 L118 168',sw:6,c:W},{d:'M20 150 h12 v40 h-12 Z M168 150 h12 v40 h-12 Z',fill:true,c:R},{d:'M10 156 h9 v28 h-9 Z M181 156 h9 v28 h-9 Z',fill:true,c:B},{d:'M32 170 h136',sw:5,c:'#b9c0ba'}],
+ lift1:[{d:'M100 36 a9 9 0 1 0 .01 0',fill:true,c:W},{d:'M100 56 L100 122 L86 186 M100 122 L114 186',sw:9,c:W},{d:'M100 66 L80 122 M100 66 L120 122',sw:6,c:W},{d:'M20 104 h12 v40 h-12 Z M168 104 h12 v40 h-12 Z',fill:true,c:R},{d:'M10 110 h9 v28 h-9 Z M181 110 h9 v28 h-9 Z',fill:true,c:B},{d:'M32 124 h136',sw:5,c:'#b9c0ba'}],
+ lift2:[{d:'M100 40 a9 9 0 1 0 .01 0',fill:true,c:W},{d:'M100 60 L100 124 L86 186 M100 124 L114 186',sw:9,c:W},{d:'M100 68 L80 86 L84 66 M100 68 L120 86 L116 66',sw:6,c:W},{d:'M20 44 h12 v40 h-12 Z M168 44 h12 v40 h-12 Z',fill:true,c:R},{d:'M10 50 h9 v28 h-9 Z M181 50 h9 v28 h-9 Z',fill:true,c:B},{d:'M32 64 h136',sw:5,c:'#b9c0ba'}],
+ lift3:[{d:'M100 52 a9 9 0 1 0 .01 0',fill:true,c:W},{d:'M100 72 L100 132 L86 186 M100 132 L114 186',sw:9,c:W},{d:'M100 78 L74 30 M100 78 L126 30',sw:6,c:W},{d:'M20 8 h12 v40 h-12 Z M168 8 h12 v40 h-12 Z',fill:true,c:R},{d:'M10 14 h9 v28 h-9 Z M181 14 h9 v28 h-9 Z',fill:true,c:B},{d:'M32 28 h136',sw:5,c:'#b9c0ba'}],
  phone:[{d:'M64 14 h72 a14 14 0 0 1 14 14 v144 a14 14 0 0 1 -14 14 h-72 a14 14 0 0 1 -14 -14 v-144 a14 14 0 0 1 14 -14 Z',sw:7,c:W},{d:'M88 26 h24',sw:5,c:W},
    {d:'M68 52 h30',sw:7,c:W},{d:'M68 68 h50',sw:5,c:'#7f8781'},{d:'M66 140 L82 120 L96 128 L112 98 L134 88',sw:7,c:G},{d:'M68 162 h18 M92 162 h18 M116 162 h16',sw:6,c:'#7f8781'}],
  globe:[{d:'M100 22 a78 78 0 1 0 0.01 0',sw:6,c:B},{d:'M100 22 c-46 30 -46 126 0 156 c46 -30 46 -126 0 -156',sw:5,c:B},{d:'M22 100 h156 M36 60 h128 M36 140 h128',sw:5,c:B},
@@ -37,7 +42,7 @@ const S={
  mail:[{d:'M28 50 h144 v100 h-144 Z',sw:7},{d:'M30 54 L100 108 L170 54',sw:7}]
 };
 // grid resolution per shape (more bricks = more detail)
-const RES={terminal:52,devices:56,projects:76,name:56,sky:84,code:40,phone:36,globe:40,dots:24,barbell:34,plane:40,pad:40,candles:34,mail:32};
+const RES={lift0:46,lift1:46,lift2:46,lift3:46,terminal:52,devices:56,projects:76,name:56,sky:84,code:40,phone:36,globe:40,dots:24,barbell:34,plane:40,pad:40,candles:34,mail:32};
 const cache={};
 function raster(name,Rz=200){const k=name+Rz;if(cache[k])return cache[k];const c=document.createElement('canvas');c.width=c.height=Rz;const x=c.getContext('2d');x.scale(Rz/200,Rz/200);
   x.lineCap=x.lineJoin='round';
