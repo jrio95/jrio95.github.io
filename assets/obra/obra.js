@@ -8,7 +8,10 @@ addEventListener('resize',size);size();
 // Screens in the 200 box: laptop x9..131 y45..123, phone x152..192 y81..181. The label names the part of the app on screen.
 const SCR=[[document.getElementById('scrW'),9,45,122,78,3],[document.getElementById('scrM'),152,81,40,100,4]],scrL=document.getElementById('scrL');
 const EN=document.documentElement.lang==='en',PARTS=EN?['▸ portfolio and dividends','▸ upcoming payouts','▸ dividend income by month','▸ who pays you · holdings']:['▸ cartera y dividendos','▸ próximos cobros','▸ ingresos por dividendos','▸ quién te paga · posiciones'];
-let curK='',fullAt=0;
+// API chapter: inside the brick terminal (x14..186, y48..172) a request is typed and its JSON answer appears; as you scroll it moves through one company per market.
+const API=document.getElementById('api'),MK=[['IBE','BME','ES','EUR'],['ALV','XETRA','DE','EUR'],['LGEN','LSE','GB','GBP'],['JNJ','NYSE','US','USD'],['0005','HKEX','HK','HKD']];
+function apiTxt(m){return ['<b>$</b> curl api.divr.es/v1/companies/'+m[0],'{','  <i>"ticker"</i>: <u>"'+m[0]+'"</u>,','  <i>"market"</i>: <u>"'+m[1]+'"</u>,','  <i>"country"</i>: <u>"'+m[2]+'"</u>,','  <i>"currency"</i>: <u>"'+m[3]+'"</u>,','  <i>"fundamentals"</i>: {','    <i>"income"</i>:  [ … ],','    <i>"balance"</i>: [ … ]','  },','  <i>"dividends"</i>: [ … ]','}']}
+let curK='',fullAt=0,apiLast='';
 let cells=[],bricks=[],col='#eef0ec',m={x:-1e4,y:-1e4,px:-1e4,py:-1e4};
 addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
 // a tap or click knocks out the bricks around it (on phones there is no hover)
@@ -36,6 +39,8 @@ window.onChapter=i=>{const c=CH[i];curK=c.k;col=COL[c.k];G=SH.RES[c.shape]||30;
   bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);{if(built<1)fullAt=0;else if(!fullAt)fullAt=now;const on=curK==='divr'&&fullAt&&now-fullAt>450,k=box.s/200,ox=box.cx-box.s/2,oy=box.cy-box.s/2,pr=Math.max(0,Math.min(1,(lp-.22)/.6));
     for(const [el,sx,sy,sw,sh,rr] of SCR){if(!el)continue;el.classList.toggle('on',!!on);const st=el.style;st.left=(ox+sx*k)+'px';st.top=(oy+sy*k)+'px';st.width=sw*k+'px';st.height=sh*k+'px';st.borderRadius=rr*k+'px';
       const im=el.firstChild;if(im&&im.naturalHeight){const h=im.naturalHeight*sw*k/im.naturalWidth;im.style.transform='translateY('+(-pr*Math.max(0,h-sh*k)).toFixed(1)+'px)'}}
+    if(API){const onA=curK==='bme'&&fullAt&&now-fullAt>300;API.classList.toggle('on',!!onA);if(onA){const fs=6.4*k,st=API.style;st.left=(ox+15*k)+'px';st.top=(oy+48*k)+'px';st.width=170*k+'px';st.height=124*k+'px';st.fontSize=fs+'px';
+      const q=Math.max(0,Math.min(.999,(lp-.2)/.7))*MK.length,m=MK[q|0],lines=apiTxt(m),f=Math.min(1,(q%1)*2.2),n=Math.max(1,Math.ceil(f*lines.length)),h=lines.slice(0,n).join('\n');if(h!==apiLast){apiLast=h;API.innerHTML=h}}}
     if(scrL){scrL.classList.toggle('on',!!on);scrL.textContent=PARTS[Math.min(3,(pr*4)|0)];scrL.style.left=(ox+9*k)+'px';scrL.style.top=(oy+152*k)+'px'}}
   hit=null;m.px=m.x;m.py=m.y;requestAnimationFrame(f)})();
 }

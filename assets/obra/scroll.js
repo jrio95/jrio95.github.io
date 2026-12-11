@@ -15,7 +15,8 @@ function git(){if(!sv)return;const W=innerWidth,H=sv.clientHeight||110,n=cards.l
   ks.forEach((k,j)=>{const br=BR.has(k),cx=X(j),cy=br?yb:y,c=br?P:A,done=j<=st.i;h+=`<circle cx="${cx}" cy="${cy}" r="${j===st.i?7:4.5}" fill="${done?c:'#0d0f0e'}" stroke="${done?c:'#3a403c'}" stroke-width="2"/>`;
     if(j===st.i)h+=`<text class="cur" x="${cx}" y="${cy+24}" text-anchor="${j===0?'start':j===n-1?'end':'middle'}">${NM[k]||k}</text>`});
   h+=`<text x="${pad}" y="${y-14}">main</text>`;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=h}
-function onS(){const mid=innerHeight*.5;let i=0;cards.forEach((c,j)=>{if(c.getBoundingClientRect().top<mid)i=j});
+// on phones the text sits pinned at the bottom, so switch chapters earlier (when the next card reaches 80% of the screen) to keep text and drawing from overlapping
+function onS(){const mid=innerHeight*(innerWidth<760?.8:.5);let i=0;cards.forEach((c,j)=>{if(c.getBoundingClientRect().top<mid)i=j});
   const r=cards[i].getBoundingClientRect();st.lp=Math.max(0,Math.min(1,(mid-r.top)/r.height));
   const hg=document.documentElement.scrollHeight-innerHeight;st.gp=Math.max(0,Math.min(1,scrollY/(hg||1)));
   if(i!==st.i){st.i=i;window.onChapter&&onChapter(i)}cards.forEach((c,j)=>c.classList.toggle('on',j===i));
