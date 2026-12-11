@@ -6,6 +6,8 @@ function size(){W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;const mob=inne
 addEventListener('resize',size);size();
 let cells=[],bricks=[],col='#eef0ec',m={x:-1e4,y:-1e4,px:-1e4,py:-1e4};
 addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
+// a tap or click knocks out the bricks around it (on phones there is no hover)
+let hit=null;addEventListener('pointerdown',e=>{hit={x:e.clientX,y:e.clientY}});
 window.onChapter=i=>{const c=CH[i];col=COL[c.k];G=SH.RES[c.shape]||30;
   // old bricks fall
   bricks.forEach(b=>{b.fall=true;b.vy=-2-Math.random()*3;b.vx=(Math.random()-.5)*4});
@@ -19,10 +21,11 @@ window.onChapter=i=>{const c=CH[i];col=COL[c.k];G=SH.RES[c.shape]||30;
     if(!b.on){b.on=true;b.x=hx;b.y=hy-160;b.vy=0}
     n++;b.col=b.own||col;const dx=hx+cs/2-m.x,dy=hy+cs/2-m.y,dd=Math.hypot(dx,dy);
     // break loose when the pointer sweeps through, fall for a moment, then get laid back in place
+    if(!b.lo&&hit){const hx2=hx+cs/2-hit.x,hy2=hy+cs/2-hit.y,hd=Math.hypot(hx2,hy2);if(hd<70){b.lo=now+hd*2;b.x=hx;b.y=hy;const k=3+Math.random()*4;b.vx=hx2/(hd||1)*k;b.vy=hy2/(hd||1)*k-4-Math.random()*3;b.vr=(Math.random()-.5)*.5;b.r=0}}
     if(!b.lo&&dd<40&&mv>2){b.lo=now;const k=2+Math.random()*3;b.vx=dx/(dd||1)*k+(m.x-m.px)*.15;b.vy=-3-Math.random()*4;b.vr=(Math.random()-.5)*.4;b.r=0}
     if(b.lo){const age=now-b.lo;if(age<1300){b.vy+=.45;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr}else{const e=1-Math.pow(1-Math.min(1,(age-1300)/700),3);b.x+=(hx-b.x)*e*.35;b.y+=(hy-b.y)*e*.35;b.r*=.8;if(age>2000&&Math.hypot(b.x-hx,b.y-hy)<.5){b.lo=0;b.r=0;b.x=hx;b.y=hy;b.vx=b.vy=0}}
       x.save();x.globalAlpha=b.c*.9;x.fillStyle=b.col;x.translate((b.x+cs/2)*D,(b.y+cs/2)*D);x.rotate(b.r);x.fillRect((1-cs/2)*D,(1-cs/2)*D,(cs-2)*D,(cs*.62)*D);x.fillRect((1-cs/2)*D,(cs*.12+1)*D,(cs-2)*D,(cs*.3)*D);x.restore();continue}
     b.vx+=(hx-b.x)*.08;b.vy+=(hy-b.y)*.08;b.vx*=.78;b.vy*=.78;b.x+=b.vx;b.y+=b.vy;
     x.globalAlpha=b.c;x.fillStyle=b.col;x.fillRect(b.x*D+1,b.y*D+1,(cs-2)*D,(cs*.62)*D);x.fillRect(b.x*D+1,(b.y+cs*.62+1)*D,(cs-2)*D,(cs*.3)*D);x.globalAlpha=1}
-  bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);m.px=m.x;m.py=m.y;requestAnimationFrame(f)})();
+  bricks=bricks.filter(b=>!b.fall||b.y<innerHeight+60);hit=null;m.px=m.x;m.py=m.y;requestAnimationFrame(f)})();
 }
